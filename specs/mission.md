@@ -1,55 +1,59 @@
 # Mission
 
 ## Why
-Silk Road Kitchen loses money every busy evening: some guests book and do not
-come, and others wait too long for dishes that take an hour to cook.
-The app charges a booking fee for each reserved table, so that guests who book
-actually come. When a guest books and pre-orders, the app calculates when the
-dishes will be ready and asks the guest to arrive at that time, so nobody waits
-for dishes that take an hour to cook.
+Silk Road Kitchen loses money on busy evenings when guests reserve tables and
+do not arrive. Guests also wait too long for dishes that take a long time to
+cook. The app should help guests commit to a reservation and let the kitchen
+prepare selected dishes before guests arrive.
 
 ## What the app does
-A mobile app where guests browse the menu, book a table, and pre-order their
-dishes so the food is ready when they arrive.
+A mobile app where guests browse the menu, choose dishes for a pre-order, book
+a table, and receive a booking confirmation. The app calculates a suggested
+arrival time from the longest dish preparation time. Kitchen delivery is
+simulated in the first version.
 
 ## Who it serves
-- **Guests** — customers who book a table, and often pre-order dishes to eat at the restaurant. They want a free table at the date and time they choose, and
-  their food ready when they arrive.
-- **Kitchen staff** — chefs, cooks, waiters and hosts. Chefs control the cooking process, and 
-  cooks prepare the food, including the pre-ordered dishes that arrive from the app. 
-  Waiters take orders from guests who did not
-  pre-order, bring the meals to the tables and prepare tables for upcoming
-  guests. Hosts welcome guests and take them to their booked tables.
-- **Owner** — decides which tables and menu items the app shows, and
-  wants fewer no-shows and shorter waits on busy evenings.
-- **Users** - guests who created an account in the app with a phone number and
-  password. Only logged-in users can book a table or pre-order.
+- **Guests** — browse dishes and prices, choose a date and time, reserve a
+  suitable table, and optionally pre-order food.
+- **Kitchen staff** — prepare dishes from pre-orders sent by the app. The MVP
+  simulates sending the pre-order; staff do not have an app screen.
+- **Owner** — wants fewer no-shows and shorter waits on busy evenings.
+- **Users** — guests with an account. Guests sign up with a phone number and
+  password, then enter a fixed test SMS code. Login uses the phone number and
+  password. Booking and pre-order confirmation require login.
 
 ## Scope of the first version (MVP)
-- Browse the menu with photos and prices in UZS
+- Browse the menu with photos and prices in UZS.
 - See dish details and choose a portion size, with a note for allergies or
-  preferences
-- Add dishes to a pre-order and see the total in UZS
-- Book a table by choosing a table on the restaurant map, a date, a time and the
-  number of people
-- Show the time the dishes will be ready, calculated by the app, and ask the
-  guest to arrive then
-- Charge a booking fee for the reserved table
-- Sign up and log in with a phone number (SMS code)
-- Booking confirmation screen
-- Profile with the list of active bookings
+  preferences.
+- Add dishes to a pre-order, set quantities, and see the total in UZS.
+- Book a table by choosing from the restaurant map, a date, a time, and the
+  number of people.
+- Check whether a table is free for the chosen date and time; if none is free,
+  suggest another time.
+- Calculate the suggested arrival time using the longest preparation time in
+  the pre-order.
+- When the booking is less than two hours away, allow the pre-order and warn
+  guests that they may need to wait for the meals to finish cooking.
+- Simulate sending the pre-order to the kitchen.
+- Sign up and log in with a phone number and password. Use a fixed test SMS
+  code during signup; do not send real SMS messages.
+- Show a booking confirmation screen with the confirmed booking details.
+- Show a profile with active bookings and a Bookings tab with booking statuses.
+- Persist bookings and pre-orders on the device.
 
 ## Not in the first version
-- Online payment
-- Real SMS codes (the 2-factor screen uses a fixed test code)
-- Screens for staff or the manager
-- Cancelling or changing a booking
-- Languages other than English
-- Push notifications or reminders
+- Booking fees or online payment.
+- Real SMS codes.
+- Screens for staff or the manager.
+- Cancelling or changing a booking in the app.
+- Languages other than English.
+- Push notifications or reminders.
+- A backend server or database.
 
 ## What success looks like
 - No-shows (guests who book but do not come) drop by at least half.
 - Guests with a pre-order wait no more than 10 minutes for their dishes after
-  arriving.
+  arriving, except when they accept the short-notice warning.
 - At least 30% of bookings include a pre-order.
 - A guest can book a table with a pre-order in under 3 minutes.
